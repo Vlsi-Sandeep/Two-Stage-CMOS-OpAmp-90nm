@@ -1,0 +1,14 @@
+* Amp_1 | structural sketch from the supplied schematic, with total W
+* D G S B order. Generic transistor names require suitable model definitions.
+* VINM is the V1 gate and VINP is the V2 gate in the supplied schematic.
+* Internal VX is brought out in the core to attach the Miller plate.
+.subckt AMP1_CORE VDD VSS VINM VINP BIAS VX VOUT
+MPM0 MIR  MIR  VDD  VDD pmos1v W=7u  L=0.5u
+MPM1 VX   MIR  VDD  VDD pmos1v W=7u  L=0.5u
+MPM2 VOUT VX   VDD  VDD pmos1v W=80u L=0.5u
+MNM2 MIR  VINM TAIL VSS nmos1v W=3u  L=0.5u
+MNM3 VX   VINP TAIL VSS nmos1v W=3u  L=0.5u
+MNM4 BIAS BIAS VSS  VSS nmos1v W=6u  L=0.5u
+MNM5 TAIL BIAS VSS  VSS nmos1v W=6u  L=0.5u
+MNM7 VOUT BIAS VSS  VSS nmos1v W=20u L=0.5u
+.ends AMP1_CORE
